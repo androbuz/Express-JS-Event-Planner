@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    <title>Already Signed Up</title>
+</head>
+<body>
+    <div id="main">
+        <div id="tabs">
+            <ul>
+                <li class="company-name"><a href="/">m-tickets</a></li>  
+                <li class="login"><a href="#" onclick="goToLogin();">login</a></li>  
+            </ul>
+        </div>
+        <div id="otherevent"> 
+        <h1>Welcome</h1>
+        <form action="/login/out" method="post">
+            <p>You are already logged in as <%= username %></p>
+            <button type="submit">Log Out</button>
+        </form>
+        <!-- redirecting to sign up for creating a new user -->
+        <form action="/users/new" method="get">
+            <button class="details_button">Sign Up Instead</button>
+        </form>
+        <!-- Go to dashboard instead -->
+            <a href="/dashboard"> Go To Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

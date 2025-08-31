@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    </link>
+    <title>Attendee Event Page</title>
+</head>
+<body>
+    <div id="main">
+        <!-- the navigation tabs -->
+        <div id="tabs">
+            <ul>
+                <li class="company-name"><a href="#" onclick="goHome()";>m-tickets</a></li>  
+                <li class="login"><a href="#" onclick="goToLogin();">login</a></li>  
+            </ul>
+        </div>
+
+        <% events.forEach(event => { %>
+        
+        <h1><%= event.event_name%> </h1> <h3> Presented by <%= creator  %> </h3>
+        <!-- Show the event image -->
+        <div id="mainevent">
+            <img class= "main-event-image" src="/images/<%= event.pic_name %>" alt="Event Image">
+            <form action="/bookings/add/<%= event.event_id %>" method="post">
+                <!-- Make sure bookings can not exceed the maximum seats remaining -->
+                <label for="tickets">Number of Tickets:</label>
+                <input type="number" name="tickets_booked" min="1" max="<%= event.total_tickets - event.sold_tickets %>" value="1" required>
+                <!-- sending the event id to the javascript function -->
+                <button> Book Now </button>
+            </form>
+        </div>
+        
+        <div id="otherevent"> 
+        <!-- Display en event details in a list form -->
+            <h2><%= event.event_name%></h1>
+            <p>
+                <ul>
+                    <li>Description: <%= event.event_description %></li>
+                    <li>Date: <%= event.event_date %></li>
+                    <li>Location: <%= event.location %></li>
+                    <li>Tickets Left: <%= event.total_tickets - event.sold_tickets %></li>
+                    <li>Date created: <%= event.created_at %></li>
+                    <li>Created by: <%= creator %></li>
+                </ul>
+            </p>
+        <% }); %>
+        </div>
+        <!-- go to attendee home page  -->
+        <button class="details_button" onclick="goHome();">Go Back</button>
+    </div>
+</body>
+</html>

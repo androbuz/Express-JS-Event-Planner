@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    <title>Login</title>
+</head>
+<body>
+    <div id="main">
+        <div id="tabs">
+            <ul>
+                <li class="company-name"><a href="/">m-tickets</a></li>  
+                <li class="login"><a href="#" onclick="goToLogin();">login</a></li>  
+            </ul>
+        </div>
+        <div id="otherevent"> 
+        <h1>Welcome</h1>
+        <form action="/login" method="post">
+            <p>Email: 
+                <input id="user" type="text" name="email" />
+                    </p>
+            <p>Password: 
+                <input id="user" type="password" name="password" />
+                    </p>
+            <button type="submit">Login</button>
+        </form>
+        <!-- or sign up into the website -->
+        <form action="/users/new" method="get">
+            <span>or<span>
+            <button class="details_button">Sign Up</button>
+        </form>
+
+        </div>
+    </div>
+</body>
+</html>

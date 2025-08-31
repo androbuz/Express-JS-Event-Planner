@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    <title>Home Page</title>
+</head>
+<body>
+    <div id="main">
+        <div id="tabs">
+            <ul>
+                <li class="company-name"><a href="/">m-tickets</a></li>  
+                <li class="login"><a href="#" onclick="goToLogin();">login</a></li>  
+            </ul>
+        </div>
+        <!-- centering the buttons -->
+        <div id="mainevent" style="padding-top: 20%; left: 35%">
+        <!-- Red button for going to the manager home page -->
+            <button onclick="goToDashboard();"> Organiser Home Page </button>
+        <!-- Red button for going to the manager home page -->
+            <button class="details_button" onclick="goHome();"> Attendee Home Page </button>
+        </div>
+    </div>
+</body>
+</html>

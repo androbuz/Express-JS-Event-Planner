@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    <title>Attendee Home Page</title>
+</head>
+<body>
+    <div id="main">
+        <div id="tabs">
+            <ul>
+                <li class="company-name"><a href="/">m-tickets</a></li>  
+                <li class="login"><a href="#" onclick="goToLogin();">login</a></li>  
+            </ul>
+        </div>
+        <!-- The promoted event will appear big and at the top -->
+        <div id="mainevent">
+            <img class= "main-event-image" src="./images/<%= picName %>" alt="Event Image">
+            <h2><%= title%></h2>
+            <button onclick="goToEvent(<%=id %>);"> Book Now </button>
+        </div>
+        <!-- Showing other events and their details -->
+        <% events.forEach(event => { %>
+        <div otherevent_title><h2><%= event.event_name%></h2></div>
+        <div id="otherevent">
+            <img src="./images/<%= event.pic_name %>" alt="Event Image">
+            <p>
+                <ul>
+                    <li>Date: <%= event.event_date %></li>
+                    <li>Location: <%= event.location %></li>
+                    <li>Tickets Left: <%= event.total_tickets - event.sold_tickets %></li>
+                </ul>
+            </p>
+            <button onclick="goToEvent(<%= event.event_id%>);"> Book Now </button>
+            <button class="details_button" onclick="goToEvent(<%= event.event_id%>);"> View Details </button>
+        </div>
+        <% }); %>
+    </div>
+</body>
+</html>

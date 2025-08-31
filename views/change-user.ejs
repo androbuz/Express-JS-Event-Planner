@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    <title>Modify User Profile</title>
+</head>
+<body>
+    <h1>Edit Profile, <%= user.user_name %></h1>
+    <form action="/users/new" method="post">
+        <label for="event_name">User Name:</label>
+        <input type="text" id="user_name" name="user_name" value="<%= user.user_name %>">
+        
+        <label for="user_email">User Email:</label>
+        <textarea id="user_email" name="user_email"><%= user.user_email %></textarea>
+        
+        <label for="phone_number">Phone Number:</label>
+        <input type="text" id="location" name="phone_number" value="<%= user.phone_number %>">
+                
+        <label for="password">Password:</label>
+        <input type="password" id="event_date" name="password" value="<%= user.password %>">
+                
+        <button type="submit">Modify User</button>
+</form>
+        <button class="details_button" onclick="goToDashboard();"> Go Back</button>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Event-Planner
+An event planner website having the business logic implemented at the backed using a three-tier application architecture. The implementation uses NodeJS, Javascript, HTML, CSS and Sqlite. <a href="https://youtu.be/cwXxpzSWqFY">Walkthrough video</a>

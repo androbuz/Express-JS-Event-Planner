@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <script src="/main.js"></script>
+    </link>
+    <title>Change Event</title>
+</head>
+<body>
+    <h1>Add Event</h1>
+    <form action="add" method="post" enctype="multipart/form-data">
+    <% events.forEach(event => { %>
+        <label for="event_name">Event Name:</label>
+        <input type="text" id="event_name" name="event_name" value="<%= event.event_name %>">
+        
+        <label for="event_description">Event Description:</label>
+        <textarea id="event_description" name="event_description"><%= event.event_description %></textarea>
+        
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" value="<%= event.location %>">
+        
+        <label for="price">Price:</label>
+        <input type="number" step="0.01" id="price" name="price" value="<%= event.price %>">
+        
+        <label for="total_tickets">Total Tickets:</label>
+        <input type="number" id="total_tickets" name="total_tickets" value="<%= event.total_tickets %>">
+        
+        <label for="event_date">Event Date:</label>
+        <input type="datetime-local" id="event_date" name="event_date" value="<%= event.event_date %>">
+                
+        <label for="eventPic">Event Picture:</label>
+        <input type="file" id="eventPic" name="eventPic">
+        
+        <button type="submit">Add Event</button>
+    <% }); %>
+</form>
+    <button class="details_button" onclick="goToDashboard();"> Go Back</button>
+</body>
+</html>

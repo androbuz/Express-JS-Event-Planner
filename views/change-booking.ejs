@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  type="text/css" href="/main.css" />
+    <title>Modify Booking</title>
+</head>
+<body>
+    <h1>Modify Tickets Bought for: <%= event_name %></h1>
+    <form action="/bookings/modify/<%= id %>" method="post">
+        <!-- promt to change the tickets bought -->
+        <label for="tickets">Tickets to buy:</label>
+        <input type="number" name="tickets" min="1" max="<%= event.total_tickets - event.sold_tickets %>" value="<%= tickets %>" required>                        
+        <button type="submit">Change Event</button>
+</form>
+</body>
+</html>
